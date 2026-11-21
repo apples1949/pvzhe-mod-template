@@ -144,7 +144,13 @@
       "pckSha256": "ed5850cd3634f231c332fb0e23181f5cae33a4c65cbc911a03df96ce2bfd0528",
       "dllSha256": "bcb0c7857ca645651df805e8fd5e442c5055ef1fdeac8f5f44e15766b8e9002c",
       "evidence": "0.32 reference scenes and AdobeAnimate resources byte-identical to 0.31 for the preset characters (PeaShooterSingle, SplitPea, Cornpult, Starfruit, PuffShroom) and the cornpult component set; fresh 0.32 capture measured bullet speed 300, configured interval 1.5s, ZombieNormal hitbox (-18,-37,44,70). Geometry carried over unchanged."
+    },
+    {
+      "release": "0.33.0",
+      "pckSha256": "20cc46993c3d49cb76b03d9b357c9088f817fcc340c7405e562fb9cf5c5cc677",
+      "dllSha256": "11c100f6e51cfa809a8f929109b8e0fc709fe21f86c61216763ea7b7b918d7ec",
+      "evidence": "30 released preset scenes/animation data/component resources match the 0.32 source baseline after newline normalization; fresh 0.33 capture verifies pea speed/cadence, grid and ZombieNormal hitbox. See docs/upgrade-0.33.0.md; not every trajectory or live muzzle tested."
     }
   ],
-  "verificationNote": "Origin geometry from 0.30 reference poses; 0.31 scene/animation dependencies and live marker paths reviewed, starfruit offsets remeasured. Fresh 0.31 capture measures speed, cadence and hitbox; 0.32 verified by identical reference-resource digests plus a fresh 0.32 capture (speed 300, configured interval 1.5s, measured 1.383s, ZombieNormal hitbox (-18,-37,44,70)). Reference pose is not a fixed animated muzzle."
+  "verificationNote": "Origin geometry from 0.30 reference poses; 0.31 scene/animation dependencies and live marker paths reviewed, starfruit offsets remeasured. Fresh 0.31 capture measures speed, cadence and hitbox; 0.32 verified by identical reference-resource digests plus a fresh 0.32 capture (speed 300, configured interval 1.5s, measured 1.383s, ZombieNormal hitbox (-18,-37,44,70)). Reference pose is not a fixed animated muzzle. 0.33 reference resources reviewed against 0.32 source and release-bound capture regenerated; see docs/wiki/updates/0.33.0.md."
 }
