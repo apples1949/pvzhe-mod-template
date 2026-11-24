@@ -23,13 +23,15 @@ template.lock.json         提交：模板上游与来源提交；初始revision
 
 首次执行`python tools/mod.py prepare --game-dir '<玩家发行目录>'`。工具先检查PCK、EXE、完整data_*文件清单和摘要，并匹配模板支持的PCK/关键DLL/引擎基线。新副本校验通过后才轮换：current变old，新版成为current，原old删除。临时incoming/retired目录只是事务过程，不作为第三个长期版本；发现中断事务时先调查，不自动清空。
 
-以后直接`python tools/mod.py prepare`，复用current，不重新复制游戏；资源按需提取到current/resources。版本名称相同但文件摘要不同仍视为不同发行；不能靠目录名、DLL的1.0.0.0或mtime判定。build同时核验环境、模板兼容声明与引用身份；只把官方模板更新到0.31、仍配0.30时会拒绝混用。
+以后直接`python tools/mod.py prepare`，复用current，不重新复制游戏；资源按需提取到current/resources。版本名称相同但文件摘要不同仍视为不同发行；不能靠目录名、DLL的1.0.0.0或mtime判定。build同时核验环境、模板兼容声明与引用身份；模板已升级到新版而本地仍是旧发行时会拒绝混用。
 
 `python tools/game_environment.py status`查看current/old。需要回退且模板仍支持旧发行时，执行`python tools/mod.py prepare --game-dir '.game/old'`，交换两槽并重建引用；不保留第三份。两版淘汰意味着更早的游戏输入不再本地保留，历史报告不被删除，但完整复现可能需玩家再次提供匹配摘要的旧发行。
 
 原始current文件不被测试改写。运行使用current/runtime中的一份可修改PCK，EXE/data_*只初始化一次；每次驱动或隔离用户设置不同，可以重写这一份PCK，不为每轮永久复制整套游戏。所有本项目验证串行持有environment.lock，避免其他任务覆盖正在运行的输入。锁记录PID；异常退出后须先确认进程/游戏已结束再移除遗留锁，不能把锁错误当作无限重试理由。
 
 ## 证据与磁盘整理
+
+发行副本与测试用户数据分开整理：下述runtime_storage命令不回收Godot的user://目录。测试目录登记、保留和安全回收按[测试用户数据生命周期](../.agents/skills/pvzhe-mod-verify/references/userdata-lifecycle.md)，路径从环境/运行记录取得；禁止清空Godot用户数据根或按Test前缀批量删除，玩家日常存档、设置和Mod始终排除。
 
 每轮保留日志、截图、退出/业务报告、源码/Mod/DLL摘要以及驱动，不共享可变业务证据。pack-replay.json与test-pack.tail.bin记录原版PCK摘要、测试头部、追加数据及测试PCK摘要，可精确恢复测试包；不将测试包补丁混入发布Mod。已结束旧轮次可整理：
 
