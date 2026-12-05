@@ -150,7 +150,13 @@
       "pckSha256": "20cc46993c3d49cb76b03d9b357c9088f817fcc340c7405e562fb9cf5c5cc677",
       "dllSha256": "11c100f6e51cfa809a8f929109b8e0fc709fe21f86c61216763ea7b7b918d7ec",
       "evidence": "30 released preset scenes/animation data/component resources match the 0.32 source baseline after newline normalization; fresh 0.33 capture verifies pea speed/cadence, grid and ZombieNormal hitbox. See docs/upgrade-0.33.0.md; not every trajectory or live muzzle tested."
+    },
+    {
+      "release": "0.34.0",
+      "pckSha256": "6f856ff27e538a6d290737a5743a973f76c589b8aa5532013a0cd9ab58d2e8fa",
+      "dllSha256": "e79463fa9b9c564067ba28d3283fe574e7949a2bd6d1a43261bec928b06b92c1",
+      "evidence": "Fresh 0.34 release-bound capture: bullet speed 300, configured interval 1.5s, measured average 1.425s, ZombieNormal hitbox (-18,-37,44,70), grid (260,75)/9x5/80x98. Preset geometry carried over; not every trajectory, muzzle pose or new ammunition tested."
     }
   ],
-  "verificationNote": "Origin geometry from 0.30 reference poses; 0.31 scene/animation dependencies and live marker paths reviewed, starfruit offsets remeasured. Fresh 0.31 capture measures speed, cadence and hitbox; 0.32 verified by identical reference-resource digests plus a fresh 0.32 capture (speed 300, configured interval 1.5s, measured 1.383s, ZombieNormal hitbox (-18,-37,44,70)). Reference pose is not a fixed animated muzzle. 0.33 reference resources reviewed against 0.32 source and release-bound capture regenerated; see docs/wiki/updates/0.33.0.md."
+  "verificationNote": "Origin geometry from 0.30 reference poses; 0.31 scene/animation dependencies and live marker paths reviewed, starfruit offsets remeasured. Fresh captures measure speed, cadence and hitbox per release (0.32, 0.33, 0.34). Reference pose is not a fixed animated muzzle. Per-release details stay in docs/wiki/updates/."
 }

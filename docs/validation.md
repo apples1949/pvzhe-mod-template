@@ -274,3 +274,22 @@ FeatureLab首轮在“两次已提交死亡”断言处失败，日志保留.wor
 ## 0.33.0 模板迁移（2026-11-21）
 
 Windows C# 0.33.0、Godot4.7、PCK v4、22,669条目。工具187项通过；Hello World构建/包检查及真实隔离启动通过；FeatureLab 12项标记、两次死亡/胜利与第二进程设置恢复通过；干净模板仅发行版输入的prepare/build/check/真实运行通过。攻击参考素材重新捕获并通过新会话校验，三份可选示例仅重编译。差异、准确摘要、警告与未验范围见[0.33升级记录](upgrade-0.33.0.md)和[增量Wiki](wiki/updates/0.33.0.md)，不继承旧版实测标签。
+
+## 0.34.0 模板迁移（2026-12-05）
+
+Windows C# 0.34.0、Godot 4.7.0、PCK v4、23,281 条目；旧默认 0.33.0。差异、影响表与证据位置见 [0.34 升级记录](upgrade-0.34.0.md)，操作事实见 [0.34 增量 Wiki](wiki/updates/0.34.0.md)。本节只记本轮检查结果。
+
+| 检查 | 结果与范围 |
+| --- | --- |
+| 发行准备 | 新 PCK/DLL 摘要写入 game-compatibility.json；`prepare` 装入 current=0.34、old=0.33，23,281 条目；`catalog.py` 重新生成 |
+| 接口与成员 | `api.json` 与 0.33 相同（schema/API v3、三个入口方法）；复用目录 28 类型与 ModSystem 195 类型做成员级比较，仅 `TowerDefenseManager` 增加可选参数与 6 个新方法，ModSystem 无增删；该范围内未发现字段↔属性变化，不宣称整个程序集 ABI 不变 |
+| 工具测试 | `python -m unittest discover -s tests` 187 项通过 |
+| 构建与产物 | Hello World 与 FeatureLab build/check 通过，允许名单不变；包摘要 `ef619f40…b49a745`、`13471b9d…99ae3f`；FeatureLab、DragLayout、SuperGatling、AttackLab 重新编译 0 警告 0 错误 |
+| Hello World 真实运行 | 隔离启动 0.34：三标记、包/DLL 身份一致、退出码 0；截图可见左上角横幅与 0.34.0.0 版本 |
+| FeatureLab 真实运行 | 12 个场景标记通过（UI/弹窗/设置、Mod 关卡、HUD 击杀、真实僵尸死亡、胜利）；第二进程 bool=false、int=75，`settingsRestartVerified=true` |
+| 攻击采集 | 0.34 真实采集：弹速 300、配置间隔 1.5 秒、5 次平均约 1.425 秒、受击矩形 (-18,-37,44,70)、网格 (260,75)/9×5/80×98；`origins.json` 加 0.34 后新会话校验通过；未在浏览器确认方案 |
+| 资源引用 | 7 个 `res://` 字面量逐个核对当前索引；PeaGuardian 由 Other 移到 Gold、不在模板引用内；没有完整字面引用被删除 |
+| 干净玩家流程 | 274 个模板文件 + 0.34 发行目录完成 prepare→build→check→extract→runtime_test 全部通过 |
+| Wiki/文档 | 新增 0.34 增量入口与升级记录，更新 README、兼容说明与 Wiki 索引；0.30–0.33 历史记录保留原日期、版本与证据标签 |
+
+退出阶段仍记录宿主冻结扩展点清理“需要重启”的警告（`HELLO_SHUTDOWN` 之后），不包装为无诊断运行。未验证：19 个新植物、6 个新僵尸、4 个道具、MowerWild 与 60 份新关卡的实际玩法；主菜单 Mod/花园入口的命中、开关与完整布局；联机、完整存档、Android、失败演出、外部动画往返与所有攻击组合；0.33/0.32/0.31/0.30 支持只保留已声明摘要，未重跑对应流程。

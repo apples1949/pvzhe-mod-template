@@ -2,6 +2,19 @@
   "schemaVersion": 1,
   "supportedReleases": [
     {
+      "version": "0.34.0",
+      "engine": [
+        4,
+        7,
+        0
+      ],
+      "pckSha256": "6f856ff27e538a6d290737a5743a973f76c589b8aa5532013a0cd9ab58d2e8fa",
+      "assemblies": {
+        "PlantsVsZombies.dll": "e79463fa9b9c564067ba28d3283fe574e7949a2bd6d1a43261bec928b06b92c1",
+        "GodotSharp.dll": "c09b4a1be6a2d56ffbd4992ee6e5ef0cf406d49b99620da5c462da261c7f787e"
+      }
+    },
+    {
       "version": "0.33.0",
       "engine": [
         4,
